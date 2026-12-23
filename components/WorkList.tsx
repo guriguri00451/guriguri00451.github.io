@@ -29,7 +29,7 @@ export function WorkList({ items }: { items: Work[] }) {
           {w.thumbnail && (
             <Image
               className="work-thumb"
-              src={`${basePath}${w.thumbnail}`}
+              src={w.thumbnail.startsWith("http") ? w.thumbnail : `${basePath}${w.thumbnail}`}
               alt={w.title}
               width={640}
               height={360}
